@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "prepare": "husky"
+    "prepare": "husky",
+    "check": "biome check src/*.tsx src/*.css src/components src/data/portfolio.ts src/lib src/test index.html package.json vite.config.ts",
+    "test": "vitest run"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
