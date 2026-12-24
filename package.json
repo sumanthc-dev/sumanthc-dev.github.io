@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint .",
+    "lint": "biome lint src vite.config.ts",
     "preview": "vite preview",
     "prepare": "husky",
     "check": "biome check src/*.tsx src/*.css src/components src/data/portfolio.ts src/lib src/test index.html package.json vite.config.ts",

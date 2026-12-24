@@ -9,9 +9,10 @@ interface Product {
   name: string;
   platform: string;
   description?: string;
-  href: string;
+  href?: string;
   downloadAvailable?: boolean;
-  screenshotSlots: Record<string, Screenshot | null>;
+  preview: Screenshot;
+  illustrative: boolean;
 }
 
 const projects = {
@@ -20,17 +21,28 @@ const projects = {
     platform: "Web / React / PWA",
     description:
       "A progressive web app built with React. It connects to the same backend API and database as the mobile wallet.",
-    href: "https://wallet.example.com/",
-    // Set paths under /images/projects/wallet-web/.
-    screenshotSlots: { desktop: null, mobile: null },
+    href: "",
+    illustrative: true,
+    preview: {
+      src: "/images/projects/wallet-web/concept.svg",
+      alt: "Wallet dashboard in a desktop browser",
+      width: 960,
+      height: 680,
+    },
   },
   extension: {
     name: "Chrome Extension",
-    platform: "Browser extension / Google Chrome",
+    platform: "Google Chrome",
+    description: "An independently developed browser extension for Google Chrome.",
     href: "/downloads/chrome-extension.zip",
     downloadAvailable: false,
-    // Set a path under /images/projects/extension/.
-    screenshotSlots: { popup: null },
+    illustrative: true,
+    preview: {
+      src: "/images/projects/extension/concept.svg",
+      alt: "Extension popup over a Chrome window",
+      width: 960,
+      height: 680,
+    },
   },
   mobile: {
     name: "Wallet Mobile App",
@@ -38,8 +50,13 @@ const projects = {
     description: "A React Native wallet connected to the shared wallet API and database.",
     href: "/downloads/wallet-mobile.apk",
     downloadAvailable: false,
-    // Set a path under /images/projects/wallet-mobile/.
-    screenshotSlots: { screen: null },
+    illustrative: true,
+    preview: {
+      src: "/images/projects/wallet-mobile/concept.svg",
+      alt: "Wallet interface in a mobile device",
+      width: 960,
+      height: 680,
+    },
   },
 } satisfies Record<string, Product>;
 
@@ -57,16 +74,25 @@ export const portfolio = {
   location: "Bengaluru, India",
   years: "6+",
   intro:
-    "Frontend-focused software engineer building web applications with React, Next.js, and TypeScript.",
-  story: {
-    chapters: [
-      { id: "intro", label: "Introduction" },
-      { id: "product-work", label: "Product Work" },
-      { id: "independent-work", label: "Independent Work" },
-    ],
-    layers: ["Shared data", "Application API", "User interface"],
-    productHeading: "Building for healthcare.",
-    walletHeading: ["One wallet.", "Two platforms."],
+    "I’m a frontend-focused engineer with 6+ years of experience building web applications with React, Next.js, and TypeScript.",
+  hero: {
+    poster: "/images/stack.webp",
+    work: "View Work",
+    contact: "Get in Touch",
+    scroll: "Scroll to explore",
+    rotate: "Drag to rotate",
+    art: "Exploded view of an interface, circuit layer and shared data foundation",
+  },
+  headings: {
+    about: "About",
+    experience: "Experience",
+    projects: "Selected projects",
+    skills: "Skills",
+    contact: "Let’s talk.",
+    education: "Education",
+    tools: "Personal projects",
+    guide: "Installation guide",
+    preview: "Illustrative preview",
   },
   about:
     "I build responsive interfaces for complex workflows. My work spans healthcare and enterprise products, from dashboards and shift management to REST API integration, state management, and frontend performance. I also work with backend APIs, databases, and third-party services.",

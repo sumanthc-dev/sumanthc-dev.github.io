@@ -1,99 +1,97 @@
-import { ArrowDownRight, ArrowUpRight, Mail, X } from "lucide-react";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
-import { useState } from "react";
-import { portfolio } from "../data/portfolio";
-import { tiltTransform, usePointerTilt } from "./PointerTilt";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, MapPin, Rotate3d } from "lucide-react";
+import { m, useReducedMotion } from "motion/react";
+import { lazy, Suspense, useState } from "react";
+import { portfolio as p } from "../data/portfolio";
 import ScrambleText from "./ScrambleText";
 import "./Hero.css";
 
-function ContactDial() {
-  const [open, setOpen] = useState(false);
-  const reduced = useReducedMotion();
-  const { style, onPointerMove, onPointerLeave } = usePointerTilt(22);
-
-  return (
-    <div
-      className="contact-scene"
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
-      data-open={open}
-    >
-      <div className="contact-perspective">
-        <m.div
-          className="contact-tilt pointer-tilt"
-          style={style}
-          transformTemplate={tiltTransform}
-        >
-          <m.button
-            type="button"
-            className="contact-dial"
-            aria-label={open ? "Close contact details" : "Open contact details"}
-            aria-expanded={open}
-            aria-controls="hero-contact-details"
-            animate={{ rotateY: reduced ? 0 : open ? 360 : 0 }}
-            transition={{ type: "spring", stiffness: 105, damping: 19 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={() => setOpen(!open)}
-          >
-            <svg className="dial-ring" viewBox="0 0 300 300" aria-hidden="true">
-              <defs>
-                <path
-                  id="contact-ring"
-                  d="M 150,150 m -123,0 a 123,123 0 1,1 246,0 a 123,123 0 1,1 -246,0"
-                />
-              </defs>
-              <text textLength="768">
-                <textPath href="#contact-ring">
-                  LET’S CONNECT　＋　{portfolio.location.toUpperCase()}　＋　LET’S CONNECT　＋　
-                  {portfolio.location.toUpperCase()}　＋　
-                </textPath>
-              </text>
-            </svg>
-            <span className="dial-face" aria-hidden="true">
-              {open ? <X strokeWidth={1.5} /> : <Mail strokeWidth={1.5} />}
-            </span>
-          </m.button>
-        </m.div>
-      </div>
-      <div id="hero-contact-details" className="dial-details">
-        <AnimatePresence initial={false}>
-          {open && (
-            <m.a
-              className="dial-email"
-              href={portfolio.emailHref}
-              initial={{ opacity: 0, y: reduced ? 0 : 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.16 }}
-            >
-              {portfolio.email} <ArrowUpRight size={16} aria-hidden="true" />
-            </m.a>
-          )}
-        </AnimatePresence>
-      </div>
-    </div>
-  );
+function Poster() {
+  return <img className="poster" src={p.hero.poster} alt={p.hero.art} width={600} height={600} />;
 }
-
+const Stack = lazy(() => import("./Stack").catch(() => ({ default: Poster })));
 export default function Hero() {
+  const reduce = useReducedMotion();
+  const [failed, setFailed] = useState(false);
+  const still =
+    reduce ||
+    failed ||
+    navigator.hardwareConcurrency <= 2 ||
+    !window.CanvasRenderingContext2D ||
+    !window.ResizeObserver;
+  const reveal = (delay: number) => ({
+    initial: reduce ? (false as const) : { y: "110%" },
+    animate: { y: 0 },
+    transition: { duration: 0.78, delay, ease: [0.2, 0.78, 0.2, 1] as const },
+  });
   return (
-    <section className="hero-story shell" aria-labelledby="hero-heading">
-      <div className="story-copy">
-        <p className="metadata story-role">
-          {portfolio.role} <span>{portfolio.location}</span>
-        </p>
-        <h1 id="hero-heading">{portfolio.name}</h1>
-        <p className="story-intro">{portfolio.intro}</p>
-        <div className="actions">
-          <m.a className="action action-primary" href="#projects" whileTap={{ scale: 0.96 }}>
-            <ScrambleText>View Work</ScrambleText> <ArrowDownRight size={18} aria-hidden="true" />
-          </m.a>
-          <m.a className="action action-secondary" href="#contact" whileTap={{ scale: 0.96 }}>
-            <ScrambleText>Get in Touch</ScrambleText> <ArrowUpRight size={18} aria-hidden="true" />
-          </m.a>
+    <section id="home">
+      <div className="wrap hero">
+        <div className="copy">
+          <div className="mask">
+            <m.div className="role" {...reveal(0)}>
+              {p.role}
+            </m.div>
+          </div>
+          <div className="mask">
+            <m.h1 {...reveal(0.065)}>
+              {p.name.slice(0, -1)}
+              <span>.</span>
+            </m.h1>
+          </div>
+          <m.p
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.18 }}
+          >
+            {p.intro}
+          </m.p>
+          <div className="actions">
+            <m.a
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              className="action"
+              href="#projects"
+            >
+              {p.hero.work}
+              <ArrowDownRight />
+            </m.a>
+            <a href="#contact">
+              <ScrambleText>{p.hero.contact}</ScrambleText>
+              <ArrowUpRight />
+            </a>
+          </div>
+        </div>
+        <m.div
+          className="scene"
+          initial={reduce ? false : { scale: 0.8, rotate: -9 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: "spring", damping: 23, stiffness: 88 }}
+        >
+          {still ? (
+            <Poster />
+          ) : (
+            <Suspense fallback={<Poster />}>
+              <Stack onFailure={setFailed} />
+            </Suspense>
+          )}
+          {!still && (
+            <small>
+              <Rotate3d size={17} />
+              {p.hero.rotate}
+            </small>
+          )}
+        </m.div>
+        <div className="baseline">
+          <a href="#about">
+            <ArrowDown size={17} />
+            {p.hero.scroll}
+          </a>
+          <span>
+            <MapPin size={16} />
+            {p.location}
+          </span>
         </div>
       </div>
-      <ContactDial />
     </section>
   );
 }

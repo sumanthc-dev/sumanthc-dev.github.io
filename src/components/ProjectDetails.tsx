@@ -1,37 +1,27 @@
-import { m, useReducedMotion } from "motion/react";
-import { useState } from "react";
 import { portfolio } from "../data/portfolio";
-
 export default function ProjectDetails() {
-  const [active, setActive] = useState(0);
-  const reducedMotion = useReducedMotion();
-  const { areas } = portfolio.nurseio;
-
+  const n = portfolio.nurseio;
   return (
-    <div className="project-explorer">
-      <fieldset className="project-options" aria-label="Nurseio contributions">
-        {areas.map((area, index) => (
-          <button
-            key={area.title}
-            type="button"
-            aria-pressed={active === index}
-            aria-controls="project-description"
-            onClick={() => setActive(index)}
-          >
-            {area.title}
-          </button>
+    <div className="nurse">
+      <h4>
+        {n.name} · {n.domain}
+      </h4>
+      <p>{n.summary}</p>
+      <div className="metrics">
+        {n.metrics.map((metric) => (
+          <div key={metric.label}>
+            <strong>{metric.value}</strong>
+            {metric.label}
+          </div>
         ))}
-      </fieldset>
-      <div id="project-description" className="project-description" aria-live="polite">
-        <m.p
-          key={active}
-          initial={{ opacity: 0, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reducedMotion ? 0 : 0.2 }}
-        >
-          {areas[active].description}
-        </m.p>
       </div>
+      {n.areas.map((area) => (
+        <p key={area.title}>
+          <b>{area.title}. </b>
+          {area.description}
+        </p>
+      ))}
+      <small>{n.stack.join(" · ")}</small>
     </div>
   );
 }

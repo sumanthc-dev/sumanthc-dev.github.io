@@ -1,180 +1,239 @@
-.hero-story {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
-  align-items: center;
-  gap: clamp(20px, 5vw, 70px);
-  padding-block: clamp(32px, 6vw, 88px);
-}
-
-.story-role {
-  color: var(--accent-ink);
-  margin-bottom: 14px;
-}
-
-.story-role span {
-  display: inline-block;
-  color: var(--muted-ink);
-  margin-left: 12px;
-}
-
-.story-copy h1 {
-  font-size: clamp(4rem, 8.5vw, 8rem);
-  font-weight: 690;
-  line-height: 0.87;
-  letter-spacing: -0.092em;
-}
-
-.story-intro {
-  max-width: 33ch;
-  margin-top: 21px;
-  color: var(--muted-ink);
-  font-size: clamp(1.03rem, 1.8vw, 1.42rem);
-  line-height: 1.42;
-  text-wrap: pretty;
-}
-
-.contact-scene {
+#home,
+#contact {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: clamp(270px, 31vw, 420px);
-  background:
-    repeating-radial-gradient(ellipse at 50% 54%, transparent 0 23px, #882b1619 24px 25px),
-    radial-gradient(ellipse at 50% 45%, #ffe4ba, #f5be91 60%, #ef9d74);
-  border: 1px solid #b04a2846;
-  border-radius: 18px 64px 18px 18px;
   isolation: isolate;
+  background:
+    radial-gradient(ellipse 46% 66% at 77% 50%, #bcf2ef, transparent),
+    linear-gradient(110deg, #f9fbfc, #e4eff4);
+  overflow: clip;
 }
-
-.contact-perspective {
-  width: clamp(162px, 22vw, 300px);
-  aspect-ratio: 1;
-  perspective: 850px;
-  margin-block: 5px 36px;
-}
-
-.contact-tilt,
-.contact-dial {
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-}
-
-.contact-dial {
-  position: relative;
-  display: grid;
-  place-items: center;
-  border-radius: 100%;
-  background: #d94724;
-  border: 1px solid #8b2816;
-  box-shadow:
-    0 5px #a62f18,
-    0 10px #822614,
-    0 15px #702314,
-    0 30px 55px #60250a55;
-  color: #fff6dd;
-}
-
-.contact-dial::before {
+#home:before,
+#contact:before {
   content: "";
   position: absolute;
-  inset: 3%;
-  border: 1px solid #ffe0b5a0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 36% 23%, #ef7242, #d44122 64%, #a02a17);
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(#44657613 1px, transparent 1px),
+    linear-gradient(90deg, #44657613 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(95deg, transparent 15%, black);
 }
-
-.dial-ring {
+.hero {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+  min-height: min(100svh, 1050px);
+  padding-block: var(--bar) 92px;
+  position: relative;
+}
+.copy {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.copy a {
+  pointer-events: auto;
+}
+.role {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: clamp(18px, 1.55vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.role:before {
+  content: "";
+  width: 32px;
+  height: 3px;
+  background: #009f96;
+}
+.mask {
+  overflow: hidden;
+}
+h1 {
+  font-size: min(8.23vw, 134px);
+  letter-spacing: -0.064em;
+  font-weight: 600;
+  line-height: 1.24;
+  margin-left: -0.046em;
+  white-space: nowrap;
+}
+h1 span {
+  color: #00a89e;
+}
+.copy p {
+  font-size: clamp(17px, 1.47vw, 24px);
+  max-width: 24em;
+  letter-spacing: -0.015em;
+  margin: 19px 0 38px;
+  line-height: 1.55;
+}
+.actions {
+  display: flex;
+  gap: clamp(20px, 2.6vw, 44px);
+  align-items: center;
+  font-weight: 550;
+}
+.actions svg {
+  width: 20px;
+}
+.action {
+  background: var(--ink);
+  color: white;
+  border-radius: 40px;
+  padding: 17px 26px;
+  gap: 22px;
+  box-shadow: 0 6px 12px #1233;
+}
+.action:hover {
+  background: var(--accent);
+  color: white;
+}
+.scramble {
+  position: relative;
+}
+.scramble-effect {
   position: absolute;
   inset: 0;
+}
+.scramble-label[data-scrambling] {
+  opacity: 0;
+}
+.scene {
+  position: relative;
+  width: 114%;
+  max-width: max(100%, 76svh);
+  margin-inline: auto;
+  justify-self: center;
+}
+.scene:before {
+  content: "";
+  position: absolute;
+  bottom: 4%;
+  left: 12%;
+  width: 76%;
+  height: 19%;
+  background: radial-gradient(ellipse, #0a50595e, transparent 68%);
+  filter: blur(10px);
+  transform: rotate(-5deg);
+  z-index: -1;
+}
+canvas {
   width: 100%;
-  fill: currentColor;
-  font: 650 13px var(--mono);
-  animation: none;
-}
-
-.contact-dial:is(:hover, :focus-visible) .dial-ring {
-  animation: contact-orbit 4s ease-out;
-}
-
-.contact-scene[data-open="true"] .dial-ring {
-  animation: contact-orbit 17s linear infinite;
-}
-
-@keyframes contact-orbit {
-  to {
-    transform: rotate(1turn);
-  }
-}
-
-.dial-face {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  inset: 20%;
-  border-radius: 50%;
-  border: 1px solid #8d2717;
-  background: radial-gradient(circle at 38% 22%, #ffecd2, #f9d0a1 65%, #eca26d);
-  color: #702314;
-  box-shadow:
-    inset 0 0 0 5px #ffffff44,
-    0 5px 13px #65200d5e;
-  transform: translateZ(22px);
-}
-
-.dial-face svg {
-  width: 36%;
   height: auto;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
 }
-
-.dial-details {
-  display: grid;
-  place-items: center;
+canvas:active {
+  cursor: grabbing;
+}
+.scene small {
   position: absolute;
-  inset: auto 12px 10px;
-}
-
-.dial-email {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
   gap: 8px;
-  min-height: 44px;
-  background: var(--paper);
-  color: var(--ink);
-  padding-inline: 14px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  font-size: 0.86rem;
-  font-weight: 650;
+  align-items: center;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  white-space: nowrap;
 }
-
-.dial-email:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.baseline {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 84px;
+  border-top: 1px solid #526b772e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
-
+.baseline span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+@media (min-width: 701px) {
+  .scene {
+    aspect-ratio: 1;
+    margin-inline: 0;
+  }
+}
 @media (max-width: 700px) {
-  .hero-story {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 25px;
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: calc(var(--bar) + 35px) 0 0;
   }
-
-  .story-copy h1 {
-    font-size: clamp(3.2rem, 13.7vw, 6.1rem);
+  h1 {
+    font-size: 16.4vw;
   }
-
-  .contact-scene {
-    min-height: clamp(245px, 55vw, 315px);
+  .copy p {
+    font-size: 16px;
+    margin: 12px 0 22px;
   }
-
-  .contact-perspective {
-    width: clamp(145px, 40vw, 205px);
+  .role {
+    font-size: 16px;
+  }
+  .actions {
+    font-size: 14px;
+    gap: 6vw;
+  }
+  .action {
+    padding: 14px 18px;
+    gap: 10px;
+  }
+  .scene {
+    width: min(106%, 480px);
+    align-self: center;
+    aspect-ratio: 1;
+    margin: 0 0 25px;
+  }
+  .baseline {
+    height: 62px;
+    position: static;
+    font-size: 12px;
+  }
+  #home {
+    background:
+      radial-gradient(ellipse 90% 39% at 55% 72%, #bcf2ef, transparent),
+      linear-gradient(#f9fbfc, #e4eff4);
+  }
+  #home:before {
+    mask-image: linear-gradient(transparent 25%, black);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  canvas {
+    cursor: auto;
   }
 }
 
+.poster {
+  width: 100%;
+}
+.scene:has(.poster) small {
+  display: none;
+}
+.actions a,
+.baseline a,
+footer.wrap a {
+  min-height: 44px;
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .actions {
+    font-size: 14px;
+  }
+  .action {
+    gap: 10px;
+    padding: 15px 18px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .contact-dial:is(:hover, :focus-visible) .dial-ring,
-  .contact-scene[data-open="true"] .dial-ring {
-    animation: none;
+  .echo {
+    transform: none;
   }
 }

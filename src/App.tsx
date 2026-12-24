@@ -1,228 +1,218 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { domAnimation, LazyMotion, MotionConfig, m, useReducedMotion } from "motion/react";
-import { useSyncExternalStore } from "react";
+import { ArrowUp, ArrowUpRight, Menu, X } from "lucide-react";
+import {
+  domAnimation,
+  LazyMotion,
+  MotionConfig,
+  m,
+  useReducedMotion,
+  useScroll,
+} from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import Hero from "./components/Hero";
 import ProjectDetails from "./components/ProjectDetails";
 import Projects from "./components/Projects";
-import ScrambleText from "./components/ScrambleText";
-import { navigation, portfolio } from "./data/portfolio";
+import { Button } from "./components/ui/button";
+import { navigation, portfolio as p } from "./data/portfolio";
 import "./App.css";
 
 function Header() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("home");
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll("main section"));
+    function update() {
+      const last = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      setActive(
+        last
+          ? "contact"
+          : (sections.filter((el) => el.getBoundingClientRect().top <= innerHeight * 0.32).at(-1)
+              ?.id ?? "home"),
+      );
+    }
+    update();
+    window.addEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  useEffect(() => {
+    if (!open) return;
+    function close() {
+      setOpen(false);
+    }
+    function closeOutside(event: Event) {
+      if (
+        event.target instanceof Node &&
+        !button.current?.closest("header")?.contains(event.target)
+      )
+        close();
+    }
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        close();
+        button.current?.focus();
+      }
+    }
+    window.addEventListener("focusin", closeOutside);
+    window.addEventListener("pointerdown", closeOutside);
+    window.addEventListener("keydown", handleEscape);
+    window.addEventListener("hashchange", close);
+    return () => {
+      window.removeEventListener("focusin", closeOutside);
+      window.removeEventListener("pointerdown", closeOutside);
+      window.removeEventListener("keydown", handleEscape);
+      window.removeEventListener("hashchange", close);
+    };
+  }, [open]);
   return (
-    <header id="top" className="site-header">
-      <div className="shell header-inner">
-        <a className="wordmark" href="#top">
-          {portfolio.name}
+    <header>
+      <div className="wrap bar">
+        <a className="brand" href="#home">
+          <img width="36" height="36" src="/favicon.svg" alt="" />
+          {p.name}
         </a>
-        <nav aria-label="Main navigation">
-          <ul className="nav-list">
-            {navigation.map(({ id, label }) => (
-              <li key={id}>
-                <a href={`#${id}`}>
-                  <ScrambleText>{label}</ScrambleText>
-                </a>
-              </li>
-            ))}
-          </ul>
+        <Button
+          className="menu"
+          ref={button}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="links"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </Button>
+        <nav id="links" aria-label="Main navigation" data-open={open}>
+          {navigation.map(({ id, label }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? "location" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {label}
+              {id === "contact" && <ArrowUpRight size={17} />}
+            </a>
+          ))}
         </nav>
       </div>
     </header>
   );
 }
-
-function SocialLinks() {
-  return portfolio.socialLinks.map(({ label, href }) => (
-    <a key={label} className="text-link" href={href}>
-      {label} <ArrowUpRight size={16} aria-hidden="true" />
-    </a>
-  ));
-}
-
-function About() {
-  return (
-    <div className="section section-split">
-      <div className="about-heading">
-        <h2 id="about-heading">About</h2>
-        <div className="education">
-          <h3>Education</h3>
-          <ul>
-            {portfolio.education.map(({ degree, school, dates }) => (
-              <li key={degree}>
-                <div>
-                  <strong>{degree}</strong>
-                  <p>{school}</p>
-                </div>
-                <span className="metadata">{dates}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <p className="about-lead">{portfolio.about}</p>
-    </div>
-  );
-}
-
 function Experience() {
-  const { nurseio } = portfolio;
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start center", "end center"] });
+  const reduce = useReducedMotion();
   return (
-    <div className="section section-split experience">
-      <h2 id="experience-heading">Experience</h2>
-      <ol className="timeline">
-        {portfolio.jobs.map((job) => (
-          <li key={job.company}>
-            <p className="metadata">
-              {job.dates}
-              {job.location && ` / ${job.location}`}
-            </p>
+    <section ref={ref} id="experience" className="split">
+      <h2>{p.headings.experience}</h2>
+      <div className="timeline">
+        <m.div className="progress" style={{ scaleY: reduce ? 1 : scrollYProgress }} />
+        {p.jobs.map((job) => (
+          <article key={job.company}>
+            <small>{job.dates}</small>
             <h3>{job.company}</h3>
-            <p className="job-role">{portfolio.role}</p>
+            <strong>
+              {p.role}
+              {job.location && ` · ${job.location}`}
+            </strong>
             <p>{job.summary}</p>
             {job.contributions ? (
-              <details className="job-details">
-                <summary>Selected Contributions</summary>
-                <ul>
-                  {job.contributions.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </details>
+              job.contributions.map((text) => <p key={text}>{text}</p>)
             ) : (
-              <article className="case-study" aria-labelledby="nurseio-heading">
-                <div className="case-header">
-                  <div>
-                    <p className="metadata">{nurseio.domain}</p>
-                    <h4 id="nurseio-heading">{nurseio.name}</h4>
-                    <p>{nurseio.summary}</p>
-                  </div>
-                  <dl className="metrics" aria-label="Nurseio platform scale">
-                    {nurseio.metrics.map(({ value, label }) => (
-                      <div key={label}>
-                        <dt>{label}</dt>
-                        <dd>{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-                <ProjectDetails />
-                <p className="metadata case-stack">{nurseio.stack.join(" / ")}</p>
-              </article>
+              <ProjectDetails />
             )}
-          </li>
+          </article>
         ))}
-      </ol>
-    </div>
-  );
-}
-
-function Skills() {
-  return (
-    <div className="section section-split">
-      <h2 id="skills-heading">Skills</h2>
-      <div className="skills">
-        <h3>Professional Experience</h3>
-        <dl className="skills-list">
-          {portfolio.professionalSkills.map(({ title, technologies }) => (
-            <div key={title}>
-              <dt>{title}</dt>
-              <dd>{technologies.join(", ")}</dd>
-            </div>
-          ))}
-        </dl>
-        <h3>Personal Projects</h3>
-        <p>{portfolio.portfolioTools.join(", ")}</p>
       </div>
-    </div>
-  );
-}
-
-const panels = {
-  projects: Projects,
-  experience: Experience,
-  about: About,
-  skills: Skills,
-  contact: Contact,
-};
-const panelOrder = ["projects", "experience", "about", "skills", "contact"] as const;
-
-function Contact() {
-  return (
-    <div className="contact-inner">
-      <h2 id="contact-heading">Get in Touch</h2>
-      <m.a className="contact-email" href={portfolio.emailHref} whileTap={{ scale: 0.97 }}>
-        {portfolio.email} <ArrowUpRight size={24} aria-hidden="true" />
-      </m.a>
-      <SocialLinks />
-    </div>
-  );
-}
-
-function subscribeToPanel(callback: () => void) {
-  window.addEventListener("hashchange", callback);
-  return () => window.removeEventListener("hashchange", callback);
-}
-
-function currentPanel() {
-  return panelOrder.find((id) => window.location.hash === `#${id}`) ?? "projects";
-}
-
-function PortfolioExplorer() {
-  const panel = useSyncExternalStore(subscribeToPanel, currentPanel, () => "projects" as const);
-  const reduced = useReducedMotion();
-  const Panel = panels[panel];
-
-  return (
-    <section className="portfolio-explorer shell" aria-label="Explore portfolio">
-      {panelOrder.map((id) => (
-        <span key={id} id={id} className="panel-anchor" />
-      ))}
-      <nav className="panel-nav" aria-label="Portfolio views">
-        {panelOrder.map((id) => (
-          <m.a
-            key={id}
-            href={`#${id}`}
-            aria-current={panel === id ? "location" : undefined}
-            whileTap={{ scale: 0.96 }}
-          >
-            <ScrambleText>{navigation.find((item) => item.id === id)?.label ?? id}</ScrambleText>
-          </m.a>
-        ))}
-      </nav>
-      <m.div
-        key={panel}
-        className="panel-content"
-        initial={reduced ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.22, ease: "easeOut" }}
-      >
-        <Panel />
-      </m.div>
     </section>
   );
 }
-
+function Skills() {
+  return (
+    <section id="skills">
+      <h2>{p.headings.skills}</h2>
+      {[...p.professionalSkills, { title: p.headings.tools, technologies: p.portfolioTools }].map(
+        ({ title, technologies }) => (
+          <div className="skill split" key={title}>
+            <h3>{title}</h3>
+            <ul>
+              {technologies.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ),
+      )}
+    </section>
+  );
+}
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <LazyMotion features={domAnimation} strict>
-        <a className="skip-link" href="#main">
+    <LazyMotion features={domAnimation}>
+      <MotionConfig reducedMotion="user">
+        <a className="skip" href="#home">
           Skip to content
         </a>
         <Header />
-        <main id="main" tabIndex={-1}>
+        <main>
           <Hero />
-          <PortfolioExplorer />
+          <div className="wrap">
+            <section id="about" className="split">
+              <h2>{p.headings.about}</h2>
+              <div>
+                <p>{p.about}</p>
+                <h3>{p.headings.education}</h3>
+                {p.education.map(({ degree, dates, school }) => (
+                  <div className="degree" key={degree}>
+                    <small>{dates}</small>
+                    <strong>{degree}</strong>
+                    {school}
+                  </div>
+                ))}
+              </div>
+            </section>
+            <Experience />
+            <Projects />
+            <Skills />
+          </div>
+          <section id="contact">
+            <m.img
+              className="echo"
+              width={600}
+              height={600}
+              src={p.hero.poster}
+              alt=""
+              loading="lazy"
+              initial={{ rotate: 0 }}
+              whileInView={{ rotate: -14 }}
+              transition={{ duration: 1.1 }}
+            />
+            <div className="wrap">
+              <h2>{p.headings.contact}</h2>
+              <a href={p.emailHref}>
+                {p.email}
+                <ArrowUpRight />
+              </a>
+              {p.socialLinks.map((link) => (
+                <a key={link.label} href={link.href}>
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </section>
         </main>
-        <footer className="shell footer">
+        <footer className="wrap">
           <span>
-            {portfolio.name} <span className="footer-location">/ {portfolio.location}</span>
+            © {new Date().getFullYear()} {p.name}
           </span>
-          <a className="text-link" href="#top">
-            Back to Top <ArrowUp size={16} aria-hidden="true" />
+          <a href="#home">
+            Back to top <ArrowUp size={18} />
           </a>
         </footer>
-      </LazyMotion>
-    </MotionConfig>
+      </MotionConfig>
+    </LazyMotion>
   );
 }
