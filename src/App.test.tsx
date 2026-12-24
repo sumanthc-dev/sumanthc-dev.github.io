@@ -27,6 +27,14 @@ describe("Portfolio", () => {
 
   it("links directly to every section and keeps all professional content visible", () => {
     render(<App />);
+    expect(screen.getByRole("img", { name: portfolio.hero.art })).toHaveAttribute(
+      "src",
+      `${import.meta.env.BASE_URL}images/stack.webp`,
+    );
+    expect(document.querySelector(".brand img")).toHaveAttribute(
+      "src",
+      `${import.meta.env.BASE_URL}favicon.svg`,
+    );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(portfolio.name);
     expect(screen.getByText(portfolio.intro)).toBeVisible();
     const nav = screen.getByRole("navigation", { name: "Main navigation" });

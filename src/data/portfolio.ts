@@ -133,7 +133,7 @@ export const portfolio = {
   intro:
     "I’m a frontend-focused engineer with 6+ years of experience building web applications with React, Next.js, and TypeScript.",
   hero: {
-    poster: "/images/stack.webp",
+    poster: `${import.meta.env.BASE_URL}images/stack.webp`,
     work: "View Work",
     contact: "Get in Touch",
     scroll: "Scroll to explore",

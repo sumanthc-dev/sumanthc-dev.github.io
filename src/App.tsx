@@ -72,7 +72,7 @@ function Header() {
     <header>
       <div className="wrap bar">
         <a className="brand" href="#home" data-cursor-accent>
-          <img width="36" height="36" src="/favicon.svg" alt="" />
+          <img width="36" height="36" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
           {p.name}
         </a>
         <Button
