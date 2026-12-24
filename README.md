@@ -1,75 +1,37 @@
-# React + TypeScript + Vite
+# Sumanth C. — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Single-page portfolio for Sumanth C., Software Engineer. It presents professional experience, selected projects, technical skills, and contact links.
 
-Currently, two official plugins are available:
+Built with React, TypeScript, Vite, Tailwind CSS, Motion, and shadcn/ui. Biome checks the code, and Vitest with React Testing Library runs the tests.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
 
-## React Compiler
+Use Node.js 22 and pnpm. The deployment workflow uses pnpm 12.16.1.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Open the local address printed by Vite.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | Purpose |
+| --- | --- |
+| `pnpm check` | Check formatting and lint rules with Biome |
+| `pnpm test` | Run the Vitest test suite |
+| `pnpm build` | Type-check and create the production build in `dist/` |
+| `pnpm preview` | Preview the production build locally |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Update the portfolio
 
-```
+- Edit rendered text, project details, and external links in [`src/data/portfolio.ts`](src/data/portfolio.ts).
+- Keep factual content consistent with [`src/data/docs/portfolio.md`](src/data/docs/portfolio.md).
+- Project screenshots are in `src/assets/projects/`; public assets such as the favicon and hero poster are in `public/`.
+
+The site uses section anchors on one page; it does not need a router or backend.
+
+## Deploy to GitHub Pages
+
+The repository is named `sumanthc-dev.github.io`, so Vite uses `/` as its base path. The GitHub Actions workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) checks, tests, builds, and deploys `dist/` on pushes to `main`. It can also be started manually from the Actions tab.
+
+In the repository's **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**. After a successful deployment, the site is served at `https://sumanthc-dev.github.io/`.
