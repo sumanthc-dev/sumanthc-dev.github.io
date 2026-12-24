@@ -29,8 +29,8 @@ The portfolio should complement professional experience rather than resemble an 
 - Experience: 6+ years
 - Location: Bengaluru, India
 - Email: imsumanthc95@gmail.com
-- GitHub: To be configured
-- LinkedIn: To be configured
+- GitHub: https://github.com/sumanthc-dev
+- LinkedIn: https://www.linkedin.com/in/imsumanthc/
 
 ## Professional Summary
 
@@ -131,127 +131,38 @@ React.js, JavaScript, Node.js, Python, Flask, Laravel, Selenium, BeautifulSoup, 
 
 Showcase three independently developed products. Use authentic screenshots, verified functionality, and configured external links.
 
-### Project 01 — Chrome Extension
+### Time Zone Converter
 
-#### Product Information
+Compare the local time with up to six other time zones from the Chrome popup or a responsive, multi-column browser tab. The extension detects the home zone and offers an inline override. Search accepts cities, countries, and IANA time zone identifiers. The clock updates live with seconds. A date and time picker supports planned times, and Now returns to the current time. The extension supports 12- and 24-hour formats and light, dark, and system themes. It makes zero network requests and uses no tracking or analytics.
 
-- Product name: To be configured
-- Category: Browser Extension
-- Platform: Google Chrome
-- Description: To be configured
-- GitHub repository: To be configured
-- Technology stack: To be verified
-- Screenshots: `/images/projects/extension/`
+[Download the Chrome ZIP](https://github.com/sumanthc-dev/tz-converter/releases/download/v1.1.0/tz-converter-v1.0.0.zip)
 
-#### Features
+1. Download and extract the ZIP.
+2. Open `chrome://extensions/` in Chrome.
+3. Enable Developer mode and choose **Load unpacked**.
+4. Select the folder containing `manifest.json`.
 
-Add verified features from the actual extension implementation.
+The popup and full-tab screenshots are in `src/assets/projects/tz_converter_extention/`.
 
-#### Actions
+### RupeeFlow Web
 
-- View GitHub Repository.
-- Installation Guide.
+RupeeFlow is an installable personal finance PWA with accounts, categories, budgets, transactions, transfers, analytics, and optional AI insights.
 
-#### Manual Installation
+[Visit RupeeFlow Web](https://rupeeflow-liart.vercel.app/)
 
-1. Download or clone the GitHub repository.
-2. Extract the downloaded archive if required.
-3. Follow repository build instructions if a build is required.
-4. Open `chrome://extensions/` in Google Chrome.
-5. Enable Developer Mode.
-6. Select Load unpacked.
-7. Select the directory containing `manifest.json`.
+The web app uses Next.js 16 with the App Router, Route Handlers, and Proxy, along with React 19, PostgreSQL, Prisma 7 with the `pg` adapter, Redux Toolkit, RTK Query, React Hook Form, Zod, and Tailwind CSS 4. Authentication uses JWTs via `jose` and hashes passwords with `bcryptjs`. Web requests authenticate with HttpOnly cookies, and the Android client uses bearer tokens.
 
-Present installation instructions using an accessible, expandable component.
+The PWA service worker serves a static offline fallback. Finance features require a network connection. The service worker leaves authenticated pages, API responses, tokens, and user data out of its cache.
 
-Do not imply Chrome Web Store availability.
+The dashboard, transactions, analytics, and settings screenshots are in `src/assets/projects/Rupee-Flow-Web/`.
 
-#### Visual Presentation
+### RupeeFlow for Android
 
-Showcase actual extension screenshots and primary functionality. Use browser framing where appropriate.
+The React Native app includes a financial overview, transaction entry, and insights. RupeeFlow Web and Android use the same backend API and PostgreSQL database.
 
-### Project 02 — Wallet Web Application
+[Download the Android APK](https://github.com/sumanthc-dev/rupee-flow-mobile-releases/releases/download/v1.0.0/rupee-flow-release.apk). Open it on an Android device and follow the installation prompts.
 
-#### Product Information
-
-- Product name: To be configured
-- Category: Web Application / PWA
-- Platform: Web
-- Framework: React
-- Live application URL: To be configured
-- GitHub repository: To be configured
-- Additional technologies: To be verified
-- Screenshots: `/images/projects/wallet-web/`
-
-#### Overview
-
-A React-based wallet application with Progressive Web App support.
-
-The application communicates with a backend API and database shared with the wallet mobile application.
-
-#### Features
-
-Add verified features from the existing application.
-
-#### Actions
-
-- View Live Application.
-- View GitHub Repository, if available.
-
-#### Visual Presentation
-
-Use authentic desktop and mobile browser screenshots.
-
-Highlight the responsive interface, verified functionality, and PWA capability.
-
-Do not recreate the wallet functionality inside the portfolio.
-
-### Project 03 — Wallet Mobile Application
-
-#### Product Information
-
-- Product name: To be configured
-- Category: Mobile Application
-- Framework: React Native
-- Demo URL: To be configured
-- GitHub repository: To be configured
-- Additional technologies: To be verified
-- Screenshots: `/images/projects/wallet-mobile/`
-
-#### Overview
-
-A React Native wallet application connected to the same backend API and database used by the wallet web application.
-
-#### Features
-
-Add verified features from the existing mobile application.
-
-#### Actions
-
-- View Demo, if available.
-- View GitHub Repository, if available.
-
-#### Visual Presentation
-
-Use authentic mobile screenshots with refined device framing where appropriate.
-
-Showcase selected application screens and verified functionality.
-
-Do not claim Google Play Store or Apple App Store availability unless verified.
-
-### Shared Wallet Architecture
-
-Both wallet applications communicate with the same backend API and database.
-
-Architecture:
-
-- React Web Application / PWA → Shared Backend API.
-- React Native Mobile Application → Shared Backend API.
-- Shared Backend API → Shared Database.
-
-Present this relationship using a compact, responsive architecture visualization.
-
-Do not assume the backend framework, database technology, authentication method, hosting provider, or infrastructure without verification.
+The financial overview, transaction entry, insights, settings, and sign-in screenshots are in `src/assets/projects/Rupee-flow-app/`.
 
 ## Technical Skills
 
@@ -392,7 +303,7 @@ Present each project using authentic screenshots, concise product descriptions, 
 
 Use varied editorial compositions and appropriate desktop, browser, or mobile previews.
 
-Include the expandable Chrome extension installation guide and shared wallet architecture visualization.
+Include the expandable Chrome extension installation guide and shared RupeeFlow architecture visualization.
 
 ### 6. Skills
 
@@ -435,9 +346,9 @@ Do not include a contact form, personal phone number, or resume download.
 
 Store authentic product screenshots in:
 
-- `public/images/projects/extension/`
-- `public/images/projects/wallet-web/`
-- `public/images/projects/wallet-mobile/`
+- `src/assets/projects/tz_converter_extention/`
+- `src/assets/projects/Rupee-Flow-Web/`
+- `src/assets/projects/Rupee-flow-app/`
 
 Optimize image dimensions and loading behavior while preserving screenshot proportions.
 

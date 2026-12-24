@@ -21,28 +21,47 @@ function Diagram() {
   );
 }
 export default function Projects() {
-  const { extension, web, mobile } = p.projects;
+  const { extension, mobile } = p.projects;
   const reduce = useReducedMotion();
   return (
     <section id="projects">
       <h2>{p.headings.projects}</h2>
-      {[extension, web, mobile].map((project) => (
+      {Object.entries(p.projects).map(([kind, project]) => (
         <article className="project" key={project.name}>
           <m.figure
+            className="project-preview"
             initial={reduce ? false : { clipPath: "inset(0 0 60% 0)" }}
             whileInView={{ clipPath: "inset(0 0 0% 0)" }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
           >
-            <TiltPreview className="" decorative={false}>
-              <img loading="lazy" {...project.preview} alt={project.preview.alt} />
+            <TiltPreview className={`project-fan project-fan--${kind}`} decorative={false}>
+              {[project.preview, ...project.screenshots.slice(0, 2)].map((screenshot) => (
+                <img key={screenshot.src} loading="lazy" {...screenshot} alt={screenshot.alt} />
+              ))}
             </TiltPreview>
-            {project.illustrative && <figcaption>{p.headings.preview}</figcaption>}
           </m.figure>
           <div>
             <small>{project.platform}</small>
             <h3>{project.name}</h3>
             <p>{project.description}</p>
+            {project.stack && <small className="project-stack">{project.stack.join(" · ")}</small>}
+            {[project.website, project.download].map(
+              (link) =>
+                link && (
+                  <a
+                    className="project-link"
+                    href={link.href}
+                    key={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-cursor-accent
+                  >
+                    {link.label}
+                  </a>
+                ),
+            )}
+            {project === mobile && <p>{p.downloads.mobileNotice}</p>}
             {project === extension && (
               <details>
                 <summary>{p.headings.guide}</summary>
@@ -53,17 +72,33 @@ export default function Projects() {
                 </ol>
               </details>
             )}
-            {"downloadAvailable" in project
-              ? Boolean(project.downloadAvailable) && (
-                  <a download href={project.href}>
-                    Download
+            {project.features && (
+              <details>
+                <summary>{p.headings.features}</summary>
+                <ul className="project-features">
+                  {project.features.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            <details>
+              <summary>{p.headings.screenshots}</summary>
+              <div className="project-screenshots">
+                {project.screenshots.map((screenshot) => (
+                  <a
+                    className="project-screenshot"
+                    href={screenshot.src}
+                    key={screenshot.src}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <img loading="lazy" {...screenshot} alt="" />
+                    {screenshot.alt}
                   </a>
-                )
-              : project.href && (
-                  <a target="_blank" rel="noreferrer" href={project.href}>
-                    View live app
-                  </a>
-                )}
+                ))}
+              </div>
+            </details>
           </div>
         </article>
       ))}

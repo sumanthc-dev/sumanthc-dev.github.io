@@ -1,3 +1,15 @@
+import webAnalytics from "../assets/projects/Rupee-Flow-Web/analytics.png";
+import webDashboard from "../assets/projects/Rupee-Flow-Web/dashboard.png";
+import webSettings from "../assets/projects/Rupee-Flow-Web/settings.png";
+import webTransactions from "../assets/projects/Rupee-Flow-Web/transactions.png";
+import mobileAddTransaction from "../assets/projects/Rupee-flow-app/add_transactions.jpg";
+import mobileOverview from "../assets/projects/Rupee-flow-app/financial_overview.jpg";
+import mobileInsights from "../assets/projects/Rupee-flow-app/insights.jpg";
+import mobileLogin from "../assets/projects/Rupee-flow-app/login.jpg";
+import mobileSettings from "../assets/projects/Rupee-flow-app/settings.jpg";
+import extensionTab from "../assets/projects/tz_converter_extention/full_page.jpg";
+import extensionPopup from "../assets/projects/tz_converter_extention/modal.jpg";
+
 export interface Screenshot {
   src: string;
   alt: string;
@@ -8,57 +20,102 @@ export interface Screenshot {
 interface Product {
   name: string;
   platform: string;
-  description?: string;
-  href?: string;
-  downloadAvailable?: boolean;
+  description: string;
   preview: Screenshot;
-  illustrative: boolean;
+  screenshots: Screenshot[];
+  features?: string[];
+  stack?: string[];
+  download?: { label: string; href: string };
+  website?: { label: string; href: string };
 }
 
-const projects = {
-  web: {
-    name: "Wallet Web App",
-    platform: "Web / React / PWA",
+const projects: Record<"extension" | "web" | "mobile", Product> = {
+  extension: {
+    name: "Time Zone Converter",
+    platform: "Chrome extension",
     description:
-      "A progressive web app built with React. It connects to the same backend API and database as the mobile wallet.",
-    href: "",
-    illustrative: true,
+      "Compare your local time with up to six other time zones in the Chrome popup or a full browser tab.",
     preview: {
-      src: "/images/projects/wallet-web/concept.svg",
-      alt: "Wallet dashboard in a desktop browser",
-      width: 960,
-      height: 680,
+      src: extensionTab,
+      alt: "Time Zone Converter in a full browser tab",
+      width: 1280,
+      height: 800,
+    },
+    screenshots: [
+      { src: extensionPopup, alt: "Time Zone Converter popup", width: 1280, height: 800 },
+    ],
+    features: [
+      "Auto-detect your home time zone and override it using an inline dropdown.",
+      "Search by city, country, or IANA time zone identifier.",
+      "See live seconds or pick a date and time, then return to the current time with Now.",
+      "Switch between 12- and 24-hour time and light, dark, or system themes.",
+      "Open a full tab for a responsive multi-column layout.",
+      "Runs without network requests, tracking, or analytics.",
+    ],
+    download: {
+      label: "Download Chrome ZIP",
+      href: "https://github.com/sumanthc-dev/tz-converter/releases/download/v1.1.0/tz-converter-v1.0.0.zip",
     },
   },
-  extension: {
-    name: "Chrome Extension",
-    platform: "Google Chrome",
-    description: "An independently developed browser extension for Google Chrome.",
-    href: "/downloads/chrome-extension.zip",
-    downloadAvailable: false,
-    illustrative: true,
+  web: {
+    name: "RupeeFlow Web",
+    platform: "Web / Installable PWA",
+    description:
+      "Manage accounts, categories, budgets, transactions, and transfers in one personal finance app. Review spending with analytics and optional AI insights.",
     preview: {
-      src: "/images/projects/extension/concept.svg",
-      alt: "Extension popup over a Chrome window",
-      width: 960,
-      height: 680,
+      src: webDashboard,
+      alt: "RupeeFlow web dashboard",
+      width: 1279,
+      height: 1585,
     },
+    screenshots: [
+      { src: webTransactions, alt: "Web transactions", width: 1279, height: 866 },
+      { src: webAnalytics, alt: "Web spending analytics", width: 1279, height: 2051 },
+      { src: webSettings, alt: "Web settings", width: 1279, height: 1087 },
+    ],
+    website: {
+      label: "Visit RupeeFlow Web",
+      href: "https://rupeeflow-liart.vercel.app/",
+    },
+    features: [
+      "Install the responsive PWA from a supported browser.",
+      "Finance features require a connection. The service worker provides a static offline page.",
+    ],
+    stack: [
+      "Next.js 16 (App Router)",
+      "React 19",
+      "PostgreSQL",
+      "Prisma 7",
+      "Redux Toolkit",
+      "RTK Query",
+      "React Hook Form",
+      "Zod",
+      "Tailwind CSS 4",
+    ],
   },
   mobile: {
-    name: "Wallet Mobile App",
-    platform: "Mobile / React Native",
-    description: "A React Native wallet connected to the shared wallet API and database.",
-    href: "/downloads/wallet-mobile.apk",
-    downloadAvailable: false,
-    illustrative: true,
+    name: "RupeeFlow for Android",
+    platform: "Android / React Native",
+    description:
+      "Track transactions and review your financial overview and insights on Android. The app shares its backend API and PostgreSQL database with RupeeFlow Web.",
     preview: {
-      src: "/images/projects/wallet-mobile/concept.svg",
-      alt: "Wallet interface in a mobile device",
-      width: 960,
-      height: 680,
+      src: mobileOverview,
+      alt: "RupeeFlow financial overview on Android",
+      width: 720,
+      height: 1600,
+    },
+    screenshots: [
+      { src: mobileAddTransaction, alt: "Add a transaction on Android", width: 720, height: 1600 },
+      { src: mobileInsights, alt: "Android financial insights", width: 720, height: 1600 },
+      { src: mobileSettings, alt: "Android settings", width: 720, height: 1600 },
+      { src: mobileLogin, alt: "Android sign-in", width: 720, height: 1600 },
+    ],
+    download: {
+      label: "Download Android APK",
+      href: "https://github.com/sumanthc-dev/rupee-flow-mobile-releases/releases/download/v1.0.0/rupee-flow-release.apk",
     },
   },
-} satisfies Record<string, Product>;
+};
 
 export const navigation = [
   { id: "about", label: "About" },
@@ -92,13 +149,17 @@ export const portfolio = {
     education: "Education",
     tools: "Personal projects",
     guide: "Installation guide",
-    preview: "Illustrative preview",
+    screenshots: "More screenshots",
+    features: "Features",
   },
   about:
     "I build responsive interfaces for complex workflows. My work spans healthcare and enterprise products, from dashboards and shift management to REST API integration, state management, and frontend performance. I also work with backend APIs, databases, and third-party services.",
   email: "imsumanthc95@gmail.com",
   emailHref: "mailto:imsumanthc95@gmail.com",
-  socialLinks: [] as { label: string; href: string }[],
+  socialLinks: [
+    { label: "GitHub", href: "https://github.com/sumanthc-dev" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/imsumanthc/" },
+  ],
   education: [
     {
       degree: "Master of Computer Applications",
@@ -180,26 +241,18 @@ export const portfolio = {
   ],
   projects,
   architecture: {
-    title: "Shared wallet architecture",
-    description:
-      "The web and mobile wallets send requests to the same backend API, which connects to a shared database.",
-    nodes: ["React / PWA", "React Native", "Backend API", "Database"],
+    title: "Shared RupeeFlow architecture",
+    description: "RupeeFlow Web and Android use the same backend API and PostgreSQL database.",
+    nodes: ["Next.js / PWA", "React Native", "Backend API", "PostgreSQL"],
   },
   downloads: {
-    extensionNotice: "Download the ZIP for manual installation in Chrome.",
-    extensionUnavailable: "The extension ZIP is not available yet.",
     extensionSteps: [
-      "Download the ZIP or clone the repository when available.",
-      "Extract the archive if needed.",
-      "Follow the repository’s build instructions if a build is required.",
+      "Download and extract the Chrome ZIP.",
       "Open chrome://extensions/ in Google Chrome.",
-      "Enable Developer mode.",
-      "Select Load unpacked.",
+      "Enable Developer mode and choose Load unpacked.",
       "Select the folder containing manifest.json.",
     ],
-    mobileNotice:
-      "Open the APK on your Android device and follow the installation prompts. Install only an APK from a source you trust.",
-    mobileUnavailable: "The APK is not available yet.",
+    mobileNotice: "Open the APK on your Android device and follow the installation prompts.",
   },
   professionalSkills: [
     {

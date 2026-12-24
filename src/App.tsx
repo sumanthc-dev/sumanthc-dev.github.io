@@ -8,6 +8,7 @@ import {
   useScroll,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import CursorAccent from "./components/CursorAccent";
 import Hero from "./components/Hero";
 import ProjectDetails from "./components/ProjectDetails";
 import Projects from "./components/Projects";
@@ -70,7 +71,7 @@ function Header() {
   return (
     <header>
       <div className="wrap bar">
-        <a className="brand" href="#home">
+        <a className="brand" href="#home" data-cursor-accent>
           <img width="36" height="36" src="/favicon.svg" alt="" />
           {p.name}
         </a>
@@ -89,6 +90,7 @@ function Header() {
             <a
               key={id}
               href={`#${id}`}
+              data-cursor-accent
               aria-current={active === id ? "location" : undefined}
               onClick={() => setOpen(false)}
             >
@@ -153,6 +155,7 @@ export default function App() {
   return (
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
+        <CursorAccent />
         <a className="skip" href="#home">
           Skip to content
         </a>
@@ -192,15 +195,25 @@ export default function App() {
             />
             <div className="wrap">
               <h2>{p.headings.contact}</h2>
-              <a href={p.emailHref}>
+              <a href={p.emailHref} data-cursor-accent>
                 {p.email}
                 <ArrowUpRight />
               </a>
-              {p.socialLinks.map((link) => (
-                <a key={link.label} href={link.href}>
-                  {link.label}
-                </a>
-              ))}
+              <ul className="contact-links">
+                {p.socialLinks.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      className="contact-profile"
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-cursor-accent
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
         </main>

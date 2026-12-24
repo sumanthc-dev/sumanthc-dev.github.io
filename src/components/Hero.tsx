@@ -39,9 +39,9 @@ export default function Hero() {
             </m.h1>
           </div>
           <m.p
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.18 }}
+            initial={reduce ? false : { opacity: 0.85, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.12, ease: [0.2, 0.78, 0.2, 1] }}
           >
             {p.intro}
           </m.p>
